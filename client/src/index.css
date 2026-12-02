@@ -1,0 +1,130 @@
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/noto-sans-kannada/400.css';
+@import '@fontsource/noto-sans-kannada/600.css';
+@import '@fontsource/noto-sans-kannada/700.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Atkinson Hyperlegible', 'Noto Sans Kannada', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-kn: 'Noto Sans Kannada', 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-soft: var(--c-soft);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-brand: var(--c-brand);
+  --color-brand-ink: var(--c-brand-ink);
+  --color-brand-soft: var(--c-brand-soft);
+  --color-leaf: var(--c-leaf);
+  --color-leaf-soft: var(--c-leaf-soft);
+  --color-sun: var(--c-sun);
+  --color-sun-soft: var(--c-sun-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-navy-700: #16285f;
+  --color-navy-800: #101e48;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgba(22, 40, 95, 0.06), 0 4px 14px rgba(22, 40, 95, 0.06);
+  --shadow-pop: 0 10px 30px rgba(22, 40, 95, 0.18);
+}
+
+:root {
+  --scale: 1;
+  --c-bg: #fbf8f1;
+  --c-surface: #ffffff;
+  --c-soft: #f3efe4;
+  --c-ink: #1d2433;
+  --c-muted: #566074;
+  --c-line: #e4ddcc;
+  --c-brand: #16285f;
+  --c-brand-ink: #ffffff;
+  --c-brand-soft: #e8edfb;
+  --c-leaf: #237a46;
+  --c-leaf-soft: #def3e6;
+  --c-sun: #f59e0b;
+  --c-sun-soft: #fff1cc;
+  --c-danger: #b42318;
+  --c-danger-soft: #fde8e6;
+}
+
+.dark {
+  --c-bg: #0f1729;
+  --c-surface: #17213a;
+  --c-soft: #1e2a47;
+  --c-ink: #eef1f8;
+  --c-muted: #aab4cb;
+  --c-line: #2d3a5c;
+  --c-brand: #8fa8ff;
+  --c-brand-ink: #0f1729;
+  --c-brand-soft: #22305a;
+  --c-leaf: #55c987;
+  --c-leaf-soft: #17372a;
+  --c-sun: #fbbf24;
+  --c-sun-soft: #3b2f10;
+  --c-danger: #ff8f84;
+  --c-danger-soft: #401a17;
+  color-scheme: dark;
+}
+
+html {
+  font-size: calc(16px * var(--scale));
+  -webkit-text-size-adjust: 100%;
+}
+html[data-level='primary'] { --scale: 1.12; }
+html[data-fs='sm'] { --scale: 0.92; }
+html[data-fs='lg'] { --scale: 1.12; }
+html[data-fs='xl'] { --scale: 1.28; }
+html[data-level='primary'][data-fs='lg'] { --scale: 1.25; }
+html[data-level='primary'][data-fs='xl'] { --scale: 1.4; }
+
+html[lang='kn'] body { font-family: var(--font-kn); line-height: 1.7; }
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Clear, consistent focus ring for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--c-sun);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.skip-link {
+  position: absolute; left: -999px; top: 8px; z-index: 100;
+  background: var(--c-brand); color: var(--c-brand-ink); padding: 0.6rem 1rem; border-radius: 8px;
+}
+.skip-link:focus { left: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--c-soft) 25%, var(--c-line) 37%, var(--c-soft) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 0.75rem;
+}
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.25s ease both; }
+
+/* Story reader typography */
+.story-text p { margin: 0 0 1.1em; }
+.story-text { max-width: 38rem; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

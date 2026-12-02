@@ -1,0 +1,175 @@
+{
+  "app": { "demoNote": "Demo platform with sample content. No real school data." },
+  "common": {
+    "add": "Add", "all": "All", "cancel": "Cancel", "classN": "Class {{n}}", "classRange": "Classes {{from}}-{{to}}", "close": "Close", "confirm": "Yes, continue",
+    "delete": "Delete", "edit": "Edit", "errorText": "Please check your connection and try again.", "errorTitle": "Something went wrong", "loading": "Loading",
+    "next": "Next", "pageOf": "Page {{page}} of {{pages}}", "pagination": "Pages", "prev": "Back", "remove": "Remove", "retry": "Try again", "save": "Save",
+    "seeAll": "See all", "skip": "Skip to main content", "view": "View"
+  },
+  "lang": { "kn": "ಕನ್ನಡ", "en": "English", "switch": "Language", "short": { "kn": "ಕನ್ನಡ", "en": "English" } },
+  "role": { "student": "Student", "teacher": "Teacher", "school_admin": "School administrator", "platform_admin": "Platform administrator" },
+  "status": { "pending": "Waiting for teacher", "approved": "Published", "rejected": "Not published" },
+  "visibility": { "public": "Everyone", "school": "My school only", "private": "Only me" },
+  "type": {
+    "pdf_book": "PDF book", "pdf_notes": "Notes", "presentation": "Slides", "image": "Image / infographic", "video": "Video", "audio": "Audio story", "worksheet": "Worksheet", "story": "Story"
+  },
+  "nav": {
+    "main": "Main menu", "menu": "Open menu", "home": "Home", "library": "Digital Library", "knowledge": "Knowledge Corner", "reading": "Reading Zone", "quizzes": "Quizzes",
+    "bookmarks": "My Bookmarks", "learning": "My Learning", "explore": "Explore", "teaching": "Teaching", "school": "My School", "platform": "Platform", "dashboard": "Dashboard",
+    "myResources": "My Resources", "manageResources": "Resources", "manageQuizzes": "Manage Quizzes", "moderation": "Moderation", "students": "Students", "people": "Teachers and Students",
+    "schoolInfo": "School and Classes", "schools": "Schools", "content": "Categories and Settings"
+  },
+  "prefs": { "textSize": "Text size", "bigger": "Bigger text", "smaller": "Smaller text", "dark": "Dark mode", "light": "Light mode", "theme": "Theme" },
+  "auth": {
+    "login": "Sign in", "logout": "Sign out", "welcome": "Welcome back!", "subtitle": "Sign in with the username and password your school gave you.", "username": "Username", "password": "Password",
+    "show": "Show password", "hide": "Hide password", "wrong": "Wrong username or password. Please try again.", "tooMany": "Too many tries. Please wait a few minutes.", "back": "Back to home",
+    "noSignup": "Accounts are made by your teacher or school. Ask your teacher if you need help.", "schoolOnly": "Safe, school-managed accounts for every learner.",
+    "demoTitle": "Demo accounts", "demoText": "Tap one to fill the form (demo password: Demo@1234).",
+    "demo": { "student": "Student - Class 6", "studentPrimary": "Student - Class 2", "studentSenior": "Student - Class 9", "teacher": "Teacher", "school_admin": "School admin", "platform_admin": "Platform admin" },
+    "changeBanner": "Please change the temporary password your teacher gave you.", "changeNow": "Change password"
+  },
+  "errors": { "forbiddenTitle": "This page is not for your account", "forbiddenText": "You do not have permission to open this page.", "notFoundTitle": "Page not found", "notFoundText": "We could not find what you were looking for.", "goHome": "Go to home" },
+  "offline": {
+    "banner": "You are offline. You can open pages and books you saved earlier.", "noInternet": "No internet connection", "tryCached": "Check your connection. Saved books still open from My Learning.",
+    "needInternet": "You need internet for this. Please try again when you are online.", "save": "Save for offline", "saved": "Saved. You can read it without internet.", "remove": "Remove offline copy",
+    "removed": "Offline copy removed.", "detailNote": "You are offline. Saved copies can be opened from My Learning.", "listTitle": "Saved for offline", "listEmpty": "Nothing saved yet. Open a book and press \"Save for offline\".",
+    "readingSaved": "Reading your saved copy"
+  },
+  "search": {
+    "label": "Search", "placeholder": "Search books, stories, quizzes...", "go": "Search", "recent": "Recent searches", "clear": "Clear", "suggestions": "Suggestions", "resultsFor": "Results for \"{{q}}\"",
+    "found": "{{n}} things found", "books": "Books and notes", "stories": "Stories", "posts": "Knowledge posts", "quizzes": "Quizzes", "startTitle": "What do you want to learn?", "startText": "Type a topic like fractions, plants or Hampi. You do not need the exact name.",
+    "noneTitle": "Nothing found", "noneText": "Try fewer words, another spelling, or browse the library."
+  },
+  "landing": {
+    "navLibrary": "Library", "navCorner": "Knowledge Corner", "navLearn": "Learn", "myDashboard": "My dashboard", "badge": "For government school students in Karnataka",
+    "tagline": "Knowledge for Everyone, Learning Without Limits.", "taglineOther": "ಎಲ್ಲರಿಗೂ ಜ್ಞಾನ, ಮಿತಿಯಿಲ್ಲದ ಕಲಿಕೆ.",
+    "intro": "Read books, enjoy stories, take quizzes and share what you learn - in Kannada and English, on any phone.", "explore": "Explore Library", "start": "Start Learning",
+    "demoLine": "Demo platform with sample content.", "categories": "Featured categories", "categoriesSub": "Everything you need, organised by subject.", "recent": "Recently added", "seeAll": "See the whole library",
+    "cornerTitle": "Knowledge Corner", "cornerText": "Students share facts, drawings, experiments and ideas. Every post is checked by a teacher before others can see it.",
+    "cornerA": "Teacher approval before anything is public", "cornerB": "No private chat with strangers", "cornerC": "Comments are moderated", "cornerCta": "Open Knowledge Corner", "byStudent": "A student from Karnataka",
+    "stories": "Popular stories and reading", "learnTitle": "Learn by playing", "learnA": "Quizzes", "learnAText": "Multiple choice, true or false and matching, with an explanation after every answer.",
+    "learnB": "Puzzles", "learnBText": "Word scrambles and matching games that make practice fun.", "learnC": "Reading Zone", "learnCText": "Folk tales, science stories and biographies with adjustable text size and read-aloud.",
+    "langTitle": "Kannada and English", "langText": "Switch language anytime. Books, stories and quizzes tell you which language they are in, and you can filter by language.",
+    "impact": "What the platform offers", "impactRes": "Learning resources", "impactStu": "Demo students", "impactSchools": "Demo schools", "impactPosts": "Student posts shared",
+    "feat1": "Works on low-cost phones", "feat1Text": "Light pages and small images load quickly.", "feat2": "Read offline", "feat2Text": "Save a book once and read it without internet.", "feat3": "Child-safe by design", "feat3Text": "School-managed accounts, teacher moderation and no direct messages.",
+    "honesty": "Numbers above are from demonstration data. This project does not claim any partnership with, or endorsement by, any government body.",
+    "footAbout": "A digital library and knowledge-sharing platform for school students.", "about": "About", "aboutText": "Jnanaganga is a college project that shows how a simple, safe digital library can help students learn in their own language.",
+    "help": "Help", "helpText": "Ask your teacher for your username and password. Teachers can reset passwords from the Students page.", "access": "Accessibility",
+    "accessText": "Adjustable text size, high contrast colours, keyboard navigation, screen reader labels and dark mode.", "contact": "Contact", "footNote": "Sample content is original or public domain."
+  },
+  "home": {
+    "hello": "Hello, {{name}}!", "sub": "What would you like to learn today?", "bigTiles": "Quick links", "teacherPicks": "Picked by your teacher", "recommendedBy": "Recommended by {{name}}",
+    "continue": "Continue reading", "continueEmpty": "Books you start will show up here.", "fact": "Fun fact of the day", "daily": "Daily quiz", "dailyStart": "Start today's quiz", "dailyDone": "Done for today. Well done!",
+    "noDaily": "No daily quiz today.", "progress": "Your learning", "cheer": "Open a book or take a quiz to start your streak!", "cheerStreak": "Wonderful! {{n}} days in a row.", "recent": "Recently added", "recommended": "Recommended for you",
+    "recommendedEmpty": "You have seen everything we picked. Explore the library for more.", "bySubject": "Explore by subject", "quick": "Quick access", "popular": "Popular learning materials", "viewed": "Recently viewed"
+  },
+  "library": {
+    "title": "Digital Library", "sub": "Books, notes, worksheets, slides and more.", "searchTitle": "Search by title...", "filters": "Filters", "subject": "Subject", "class": "Class", "language": "Language", "type": "Type",
+    "collection": "Collection", "sort": "Sort by", "latest": "Latest", "popular": "Most popular", "clear": "Clear all", "removeFilter": "Remove filter", "count": "{{n}} resources found",
+    "emptyTitle": "No resources found", "emptyText": "Try removing a filter or searching with different words.", "back": "Back to library", "progress": "Reading progress", "progressLabel": "You have read {{n}}%",
+    "chooseLanguage": "Choose language", "availableIn": "Available in:", "read": "Open and read", "readStory": "Read the story", "watch": "Watch", "listen": "Listen", "download": "Download", "downloaded": "Downloaded to your device.",
+    "noDownload": "The owner has not allowed downloads for this resource.", "teacherSays": "Your teacher says", "author": "Author", "added": "Added on", "views": "Views", "viewsN": "{{n}} views", "license": "Licence"
+  },
+  "reader": {
+    "back": "Back", "page": "Page", "prevPage": "Previous page", "nextPage": "Next page", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "fit": "Fit to screen", "pdfArea": "Document page", "pageAlt": "Page {{n}} of {{total}}",
+    "listen": "Read aloud", "pause": "Pause", "resume": "Resume", "stop": "Stop", "narration": "Audio narration", "noVoice": "Read aloud needs a voice for this language on your device. It may sound different or may not be available.", "theEnd": "The End"
+  },
+  "bookmarks": {
+    "title": "My Bookmarks", "sub": "Things you saved to read again.", "books": "Books and stories", "posts": "Posts", "emptyTitle": "No bookmarks yet", "emptyText": "Tap the bookmark on any book or story to keep it here.",
+    "emptyPosts": "Bookmark a student post to find it again quickly.", "add": "Add bookmark", "remove": "Remove bookmark", "added": "Bookmark added", "removed": "Bookmark removed"
+  },
+  "knowledge": {
+    "title": "Knowledge Corner", "sub": "Facts, drawings, experiments and ideas shared by students.", "share": "Share something", "safe": "Safe space: a teacher checks every post before it is shown, and there are no private messages.",
+    "featured": "Featured by teachers", "recent": "Recent contributions", "results": "Results", "search": "Search posts...", "filterCategory": "Filter by category", "emptyTitle": "No posts here yet", "emptyText": "Be the first to share something you learned!",
+    "mine": "See your own posts in", "back": "Back to Knowledge Corner", "newTitle": "Share something you learned", "newSub": "A fact, a small article, a project idea, a drawing or a question.", "reviewNote": "Your teacher will read this first. Others will see it after it is approved.",
+    "fTitle": "Title", "fCategory": "Kind of post", "fLanguage": "Language", "fBody": "What do you want to share?", "fBodyHint": "Write in your own words. Please do not share phone numbers, addresses or other private details.",
+    "fImage": "Picture (optional)", "addImage": "Add a picture", "imageHint": "PNG, JPG or WEBP, up to 3 MB.", "fAlt": "Describe the picture in a few words", "badImage": "Please choose a PNG, JPG or WEBP picture.", "bigImage": "That picture is too big. Please choose one under 3 MB.",
+    "submit": "Send to my teacher", "publish": "Publish", "submitted": "Sent! Your teacher will review it soon.", "published": "Published!"
+  },
+  "post": {
+    "cat": { "fact": "Fact", "article": "Article", "project": "Project idea", "drawing": "Drawing", "experiment": "Experiment", "question": "Question", "discovery": "Discovery" },
+    "featured": "Featured", "like": "Appreciate", "liked": "Appreciated", "makeFeatured": "Feature this", "unfeature": "Remove from featured", "comments": "Comments", "noComments": "No comments yet. Be kind and helpful.",
+    "addComment": "Add a comment", "commentPlaceholder": "Say something kind or helpful...", "commentRule": "A teacher checks comments before others can see them.", "send": "Send", "commentPending": "Your comment will show after a teacher checks it.",
+    "commentAdded": "Comment added", "pendingNote": "Waiting for your teacher to review. Only you and your teachers can see this.", "rejectedNote": "This post was not published"
+  },
+  "report": {
+    "button": "Report", "title": "Report a problem", "help": "Tell us what is wrong. A teacher will look at it.", "reason": "What is the problem?", "details": "More details (optional)", "send": "Send report", "sent": "Thank you. A teacher will check this.",
+    "r": { "inappropriate": "Not appropriate", "wrong_info": "Wrong information", "copyright": "Copied from somewhere", "bullying": "Unkind or bullying", "other": "Something else" }
+  },
+  "reading": { "title": "Reading Zone", "sub": "Stories, folk tales and biographies in Kannada and English.", "anyLanguage": "Any language", "emptyTitle": "No stories here yet", "emptyText": "Try another shelf or language." },
+  "quiz": {
+    "title": "Quizzes and Puzzles", "sub": "Practise in a fun way. Try as many times as you like.", "dailyTitle": "Daily quiz", "kindLabel": "Kind", "kind": { "quiz": "Quiz", "practice": "Practice test", "daily": "Daily quiz", "puzzle": "Puzzle" },
+    "nQuestions": "{{n}} questions", "best": "Your best: {{n}}%", "emptyTitle": "No quizzes found", "emptyText": "Try a different subject or class.", "back": "All quizzes", "qOf": "Question {{n}} of {{total}}", "progress": "Quiz progress",
+    "true": "True", "false": "False", "choose": "Choose...", "matchHelp": "Pick the matching answer for each item.", "scrambled": "Scrambled letters", "typeWord": "Type the word", "check": "Check answer", "next": "Next question", "finish": "See my score",
+    "correct": "Correct!", "wrong": "Not quite", "answerIs": "Correct answer:", "score": "{{score}} out of {{total}}", "scoreBar": "Score", "msgGreat": "Excellent work!", "msgGood": "Good job! Try again to do even better.", "msgTry": "Keep going. Every try makes you stronger!",
+    "tryAgain": "Try again", "more": "More quizzes", "review": "Look at the answers"
+  },
+  "learning": {
+    "title": "My Learning", "sub": "Great to see you, {{name}}. Here is what you have done so far.", "streak": "Day streak", "opened": "Books opened", "quizzes": "Quizzes taken", "shared": "Posts shared", "avg": "Average quiz score: {{n}}%",
+    "myPosts": "My posts", "noPosts": "You have not shared anything yet", "noPostsText": "Share a fact or a drawing in the Knowledge Corner.", "attempts": "Recent quizzes", "settings": "Settings", "changePw": "Change password",
+    "currentPw": "Current password", "newPw": "New password", "pwHint": "At least 8 characters with letters and a number.", "pwChanged": "Password changed."
+  },
+  "notif": {
+    "title": "Notifications", "none": "No notifications yet.",
+    "k": {
+      "new_resource": "New in the library: {{title}}", "recommended": "{{teacher}} recommended something for you", "post_pending": "A student post is waiting for review", "comment_pending": "A comment is waiting for review",
+      "comment_new": "Someone commented on your post", "post_approved": "Your post \"{{title}}\" is now published!", "post_rejected": "Your post \"{{title}}\" was not published", "comment_approved": "Your comment is now visible",
+      "comment_rejected": "Your comment was not published", "report_new": "A new report needs attention"
+    }
+  },
+  "dash": { "noData": "No data yet." },
+  "teacher": {
+    "title": "Teacher dashboard", "sub": "Welcome, {{name}}", "upload": "Upload resource", "newQuiz": "Create quiz", "scoped": "Showing only the classes assigned to you.", "activeStudents": "Active students (30 days)", "quizAttempts": "Quiz attempts",
+    "quizStudents": "Students who took quizzes", "pending": "Waiting for review", "openReports": "{{n}} reports need your attention", "topResources": "Most opened materials", "recentPosts": "Recent student contributions", "review": "Review",
+    "noPosts": "No student posts yet", "privacy": "Summaries only. Individual students are never ranked or compared."
+  },
+  "manage": {
+    "title": "Resources", "myTitle": "My resources", "sub": "Upload and organise learning materials.", "new": "Upload resource", "edit": "Edit resource", "emptyTitle": "No resources yet", "emptyText": "Upload a PDF, image, video, audio or write a story.",
+    "confirmDelete": "Delete this? This cannot be undone.", "deleted": "Deleted.", "saved": "Saved.", "publish": "Upload", "choose": "Choose...", "classFrom": "From class", "classTo": "To class", "visibility": "Who can see it",
+    "visHint": { "public": "All students on the platform", "school": "Only students and teachers of your school", "private": "Only you (a draft)" }, "allowDownload": "Allow students to download", "collections": "Collections",
+    "langVersion": "{{lang}} version", "fTitle": "Title", "fDesc": "Short description", "fFile": "File ({{types}})", "keepFile": "Leave empty to keep the current file.", "maxSize": "Up to {{n}} MB.", "fStory": "Story text",
+    "fStoryHint": "Leave a blank line between paragraphs.", "fAudio": "Audio narration (optional)", "fAudioHint": "MP3 or OGG.", "fCover": "Cover picture (optional)", "fCoverHint": "PNG, JPG or WEBP up to 3 MB. A cover is made for you if you skip this.",
+    "license": "Only upload content you created or have permission to share: your own work, public domain or openly licensed material.", "errSubject": "Please choose a subject.", "errLang": "Add at least one language version.",
+    "errTitle": "Every language version needs a title.", "errBody": "The story text is too short.", "errFile": "Please choose a file for every language version.", "errSize": "A file is bigger than {{n}} MB.",
+    "recommend": "Recommend", "recommended": "Recommended to your students.", "forWhom": "For which class?", "wholeSchool": "Whole school", "note": "Note for students", "notePlaceholder": "For example: read before Monday", "seeLibrary": "See how it looks in the library"
+  },
+  "quizBuilder": {
+    "title": "Manage quizzes", "sub": "Make quizzes, practice tests and puzzles for your students.", "new": "New quiz", "edit": "Edit quiz", "emptyTitle": "No quizzes yet", "emptyText": "Create your first quiz in a few minutes.",
+    "language": "Language of the quiz", "questions": "Questions", "qN": "Question {{n}}", "qType": "Question type", "type": { "mcq": "Multiple choice", "true_false": "True or false", "match": "Match the following", "scramble": "Word scramble" },
+    "prompt": "Question", "hint": "Hint or clue", "optionsHelp": "Options (select the correct one)", "optionN": "Option {{n}}", "markCorrect": "Mark option {{n}} as correct", "pairsHelp": "Write matching pairs. They are shuffled for students.",
+    "left": "Item", "right": "Matches with", "addPair": "Add pair", "word": "The word", "wordHint": "Letters are scrambled for the student.", "explanation": "Explanation shown after the answer", "addQuestion": "Add question",
+    "errPrompt": "Question {{n}} needs text.", "errOptions": "Question {{n}} needs at least two options.", "errCorrect": "Question {{n}}: the correct option is empty.", "errPairs": "Question {{n}}: fill every pair.", "errWord": "Question {{n}}: add the word.",
+    "stats": "Results", "attempts": "Attempts", "attemptsN": "{{n}} attempts", "studentsN": "Students", "avg": "Average", "perQuestion": "Percent correct for each question"
+  },
+  "mod": {
+    "title": "Moderation", "sub": "Review student posts and comments before others can see them.", "tabPosts": "Posts", "tabComments": "Comments", "tabReports": "Reports", "tabHistory": "History", "emptyTitle": "All clear", "emptyText": "Nothing is waiting for review.",
+    "post": "Post", "comment": "Comment", "resource": "Resource", "onPost": "On the post:", "note": "Note to the student", "notePlaceholder": "Optional message for the student", "feature": "Feature this post", "approve": "Approve", "reject": "Reject",
+    "approved": "Approved and published.", "rejected": "Rejected.", "reportedBy": "reported by {{name}}", "dismiss": "Dismiss", "markResolved": "Mark resolved", "removeContent": "Remove content", "reportClosed": "Report closed.", "rs": { "resolved": "Resolved", "dismissed": "Dismissed" }
+  },
+  "students": {
+    "title": "My students", "sub": "Create accounts for your students and help them sign in.", "add": "Add student", "bulk": "Add a whole class", "allClasses": "All classes", "search": "Search by name or username", "name": "Name", "lastLogin": "Last sign-in",
+    "inactive": "Inactive", "reset": "Reset password", "deactivate": "Deactivate", "activate": "Activate", "emptyTitle": "No students found", "emptyText": "Add students to get started.", "created": "Student added.",
+    "usernameHint": "3 to 30 characters: small letters, numbers, dot, dash.", "tempPassword": "Temporary password", "resetHint": "The student must change it at the next sign-in.", "resetDone": "Password reset.",
+    "section": "Section", "bulkHelp": "Write one name per line. Usernames and temporary passwords are made for you.", "namesLabel": "Student names", "createAll": "Create accounts", "credentials": "Sign-in details", "credentialsHelp": "Print this and give each student their own slip. Passwords are shown only once.",
+    "print": "Print", "privacy": "We keep only name, class and username for students. No phone numbers or addresses."
+  },
+  "people": {
+    "title": "Teachers and students", "sub": "Manage accounts for your school.", "add": "Add person", "edit": "Edit person", "teachers": "Teachers", "students": "Students", "role": "Role", "email": "Email (optional)", "emailStudent": "Not needed for students.",
+    "newPassword": "New password (leave empty to keep)", "active": "Active", "assigned": "Classes taught", "assignedHelp": "Pick the classes this teacher looks after. With none selected, the teacher sees the whole school.", "allClasses": "Whole school", "nClasses": "{{n}} classes"
+  },
+  "school": {
+    "title": "School dashboard", "students": "Students", "teachers": "Teachers", "active": "Active students (30 days)", "views": "Material views (30 days)", "quizAttempts": "Quiz attempts (30 days)", "ownResources": "School resources", "reports": "Open reports",
+    "usage14": "Material views, last 14 days", "popularSubjects": "Popular subjects", "langUsage": "Usage by language"
+  },
+  "schoolInfo": { "title": "School and classes", "code": "School code: {{code}}", "classes": "Classes and sections", "classesHelp": "Add sections such as A, B or C. A section can be removed only when it has no students.", "newSection": "New section" },
+  "platform": { "title": "Platform dashboard", "sub": "Combined numbers from all schools. No individual student data.", "schools": "Schools", "resources": "Resources", "quizzes": "Quizzes", "posts": "Published posts", "perSchool": "Activity by school" },
+  "schools": {
+    "title": "Schools", "sub": "Create schools and their first administrator.", "add": "Add school", "empty": "No schools yet.", "name": "School name", "code": "School code", "codeHint": "Letters, numbers and dash. For example DEMO-003.", "district": "District", "block": "Block", "email": "Contact email",
+    "adminTitle": "School administrator account", "created": "School created with classes 1 to 10.", "counts": "{{students}} students, {{teachers}} teachers"
+  },
+  "content": {
+    "title": "Categories and settings", "sub": "Manage subjects, collections, languages and announcements.", "subjects": "Subjects", "collections": "Collections", "languages": "Languages", "settings": "Settings", "slug": "Short name (slug)",
+    "slugHint": "Lowercase letters, numbers and dash. Cannot be changed later.", "nameKn": "Name in Kannada", "nameEn": "Name in English", "icon": "Icon", "iconHint": "For example book, flask, globe, leaf, palette.", "color": "Colour", "langHelp": "Kannada stays on so that every learner can use the platform.",
+    "announcement": "Announcement", "announcementHint": "A short message for the whole platform."
+  }
+}
