@@ -25,7 +25,7 @@ await esbuild.build({
   external: ['pg-native'],
   logLevel: 'info',
 });
-fs.writeFileSync(path.join(fn, '.vc-config.json'), JSON.stringify({ runtime: 'nodejs22.x', handler: 'index.js', launcherType: 'Nodejs', shouldAddHelpers: false, maxDuration: 30 }, null, 2));
+fs.writeFileSync(path.join(fn, '.vc-config.json'), JSON.stringify({ runtime: 'nodejs22.x', handler: 'index.js', launcherType: 'Nodejs', shouldAddHelpers: false, maxDuration: 30, regions: ['sin1'] }, null, 2));
 
 fs.writeFileSync(path.join(out, 'config.json'), JSON.stringify({
   version: 3,
