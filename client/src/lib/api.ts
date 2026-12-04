@@ -1,5 +1,5 @@
 // Small fetch wrapper: bearer token in memory, automatic silent refresh via httpOnly cookie.
-const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? '/api';
+const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.trim() || '/api';
 
 let accessToken: string | null = null;
 let refreshing: Promise<boolean> | null = null;
