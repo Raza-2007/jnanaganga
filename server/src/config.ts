@@ -21,6 +21,12 @@ export const config = {
   maxImageBytes: 3 * 1024 * 1024,
 };
 
+export function assertProductionSecrets(): void {
+  if (!config.isProd) return;
+  const missing = ['JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY'].filter((k) => !env[k]);
+  if (missing.length) throw new Error('Missing required environment variables: ' + missing.join(', '));
+}
+
 export function assertDatabaseUrl(): void {
   if (!/^postgres(ql)?:\/\//.test(config.databaseUrl)) {
     throw new Error(

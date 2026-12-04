@@ -1,9 +1,10 @@
-import { config, assertDatabaseUrl } from './config';
+import { config, assertDatabaseUrl, assertProductionSecrets } from './config';
 import { createApp } from './app';
 import { ensureBucket } from './lib/storage';
 import { one } from './db';
 
 async function main() {
+  assertProductionSecrets();
   assertDatabaseUrl();
   await one('SELECT 1');
   await ensureBucket();
