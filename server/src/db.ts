@@ -13,7 +13,9 @@ export function getPool(): pg.Pool {
     pool = new pg.Pool({
       connectionString: config.databaseUrl,
       ssl: remote ? { rejectUnauthorized: false } : undefined,
-      max: 10,
+      // serverless: each function instance keeps very few connections; use Supabase's pooler URL
+      max: process.env.VERCEL ? 2 : 10,
+      idleTimeoutMillis: process.env.VERCEL ? 5000 : 30000,
     });
   }
   return pool;

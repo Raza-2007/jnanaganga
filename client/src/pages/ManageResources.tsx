@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, Pencil, Plus, Star, Trash2, Upload } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, directUpload } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useMeta, useNameOf, useApi } from '../lib/hooks';
 import { useToast } from '../lib/toast';
@@ -21,7 +21,7 @@ function fileKindFor(type: string) {
 function ResourceForm({ editId, onClose }: { editId: number | null; onClose: () => void }) {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const { subjects, collections } = useMeta();
+  const { subjects, collections, directUploads } = useMeta();
   const nameOf = useNameOf();
   const toast = useToast();
   const qc = useQueryClient();
@@ -53,7 +53,7 @@ function ResourceForm({ editId, onClose }: { editId: number | null; onClose: () 
   const isStory = type === 'story';
 
   const save = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       const active = (['kn', 'en'] as const).filter((l) => v[l].on);
       if (!subject) throw new Error(t('manage.errSubject'));
       if (!active.length) throw new Error(t('manage.errLang'));
@@ -72,6 +72,13 @@ function ResourceForm({ editId, onClose }: { editId: number | null; onClose: () 
         remove_languages: (['kn', 'en'] as const).filter((l) => v[l].had && !v[l].on),
         variants: active.map((l) => ({ language: l, title: v[l].title, description: v[l].description, body: isStory ? v[l].body : undefined })),
       };
+      if (directUploads) {
+        // Files go straight to Supabase Storage; only small JSON goes through the serverless API.
+        const uploads: Record<string, { path: string; name: string; mime: string }> = {};
+        for (const [slot, f] of fd.entries()) if (f instanceof File) uploads[slot] = await directUpload(f);
+        const body = { meta: { ...meta, uploads } };
+        return editId ? api.patch(`/resources/${editId}`, body) : api.post('/resources', body);
+      }
       fd.set('meta', JSON.stringify(meta));
       return editId ? api.patch(`/resources/${editId}`, fd) : api.post('/resources', fd);
     },

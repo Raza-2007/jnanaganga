@@ -7,3 +7,4 @@ uploads
 .localdb.log
 .api.log
 .claude
+.vercel

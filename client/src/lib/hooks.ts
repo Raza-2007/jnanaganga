@@ -7,7 +7,7 @@ export interface Collection { id: number; slug: string; name_kn: string; name_en
 
 export function useMeta() {
   const q = useQuery({ queryKey: ['meta'], queryFn: () => api.get('/meta'), staleTime: 10 * 60_000 });
-  return { subjects: (q.data?.subjects ?? []) as Subject[], collections: (q.data?.collections ?? []) as Collection[], languages: (q.data?.languages ?? []) as any[], settings: q.data?.settings ?? {}, isLoading: q.isLoading };
+  return { subjects: (q.data?.subjects ?? []) as Subject[], collections: (q.data?.collections ?? []) as Collection[], languages: (q.data?.languages ?? []) as any[], settings: q.data?.settings ?? {}, directUploads: !!q.data?.direct_uploads, isLoading: q.isLoading };
 }
 
 /** GET with the UI language attached so titles come back in the reader's language. */

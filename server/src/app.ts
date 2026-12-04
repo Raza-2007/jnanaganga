@@ -16,6 +16,7 @@ import { quizzesRouter } from './routes/quizzes';
 import { usersRouter, schoolsRouter, classesRouter } from './routes/users';
 import { adminRouter, analyticsRouter } from './routes/admin';
 import { mediaRouter } from './routes/media';
+import { uploadsRouter } from './routes/uploads';
 
 export function createApp() {
   const app = express();
@@ -48,6 +49,7 @@ export function createApp() {
   app.use('/api', metaRouter);
   app.use('/api/media', mediaRouter);
   app.use('/api/auth', authRouter);
+  app.use('/api/uploads', uploadsRouter);
   app.use('/api/resources', resourcesRouter);
   app.use('/api/recommendations', recommendationsRouter);
   app.use('/api/me', meRouter);

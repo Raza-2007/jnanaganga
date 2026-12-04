@@ -74,3 +74,16 @@ export function qs(params: Record<string, string | number | undefined | null | b
   const s = u.toString();
   return s ? '?' + s : '';
 }
+
+/** Upload one file straight to Supabase Storage through a one-time link from the API. */
+export async function directUpload(file: File): Promise<{ path: string; name: string; mime: string }> {
+  const sign = await api.post<{ signedUrl: string; path: string }>('/uploads/sign', { name: file.name, mime: file.type, size: file.size });
+  const body = new FormData();
+  body.append('cacheControl', '3600');
+  body.append('', file);
+  let res: Response;
+  try { res = await fetch(sign.signedUrl, { method: 'PUT', body, headers: { 'x-upsert': 'false' } }); }
+  catch { throw new ApiError(0, 'offline', 'offline'); }
+  if (!res.ok) throw new ApiError(res.status, 'Upload failed. Please try again.', 'upload');
+  return { path: sign.path, name: file.name, mime: file.type };
+}

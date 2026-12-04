@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { one, query } from '../db';
 import { h } from '../lib/util';
-import { signedUrls } from '../lib/storage';
+import { signedUrls, storageDriver } from '../lib/storage';
 
 export const metaRouter = Router();
 
@@ -12,7 +12,7 @@ export async function getMeta() {
     query('SELECT code, name, native_name, enabled FROM languages ORDER BY sort_order'),
     query('SELECT key, value FROM platform_settings'),
   ]);
-  return { subjects, collections, languages, settings: Object.fromEntries(settings.map((s: any) => [s.key, s.value])) };
+  return { subjects, collections, languages, settings: Object.fromEntries(settings.map((s: any) => [s.key, s.value])), direct_uploads: storageDriver === 'supabase' };
 }
 
 metaRouter.get('/meta', h(async (_req, res) => {

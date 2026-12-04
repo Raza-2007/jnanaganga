@@ -7,7 +7,7 @@ import { AppError, Q, cleanStr, h, paging, parse } from '../lib/util';
 import { authenticate, requireRole, STAFF } from '../middleware/auth';
 import { RES_COLS, decorate, resFrom, resourceWhere } from '../lib/resources';
 import { canManageResource, resourceVisible } from '../lib/access';
-import { removeFile, signedUrl, uploadFile } from '../lib/storage';
+import { probeFile, removeFile, signedUrl, uploadFile } from '../lib/storage';
 import { randomName, validateUpload } from '../lib/files';
 import { notifyClass } from '../lib/notify';
 
@@ -37,6 +37,7 @@ const metaSchema = z.object({
   allow_download: z.coerce.boolean().default(true),
   collection_ids: z.array(z.number().int()).default([]),
   remove_languages: z.array(z.enum(['kn', 'en'])).default([]),
+  uploads: z.record(z.string(), z.object({ path: z.string().max(300), name: z.string().max(200), mime: z.string().max(100) })).optional(),
   variants: z.array(z.object({
     language: z.enum(['kn', 'en']),
     title: cleanStr(2, 150),
@@ -143,42 +144,49 @@ resourcesRouter.post('/:id(\\d+)/progress', h(async (req, res) => {
 }));
 
 // ---------- create / update / delete (staff) ----------
-async function saveFiles(req: any, type: string, subjectDirId: string) {
+type Incoming = { slot: string; name: string; mime: string; size: number; buffer?: Buffer; path?: string };
+
+/** Collect files from a multipart request (local/dev) or from files the browser already put in Storage. */
+async function incomingFiles(req: any, uploads: Record<string, { path: string; name: string; mime: string }> | undefined): Promise<Incoming[]> {
+  const out: Incoming[] = [];
   const files = (req.files ?? {}) as Record<string, Express.Multer.File[]>;
+  for (const [slot, arr] of Object.entries(files)) {
+    const f = arr[0];
+    out.push({ slot, name: f.originalname, mime: f.mimetype, size: f.size, buffer: f.buffer });
+  }
+  for (const [slot, ref] of Object.entries(uploads ?? {})) {
+    // only files this user uploaded through /api/uploads/sign
+    if (!ref.path.startsWith(`uploads/${req.user!.id}/`)) throw new AppError(400, 'Unknown upload', 'bad_file');
+    const probe = await probeFile(ref.path);
+    if (!probe) throw new AppError(400, 'Uploaded file was not found. Please try again.', 'bad_file');
+    out.push({ slot, name: ref.name, mime: ref.mime, size: probe.size, buffer: probe.head, path: ref.path });
+  }
+  return out;
+}
+
+async function saveFiles(req: any, type: string, subjectDirId: string, uploads?: Record<string, { path: string; name: string; mime: string }>) {
   const out: Record<string, { path: string; mime: string; size: number }> = {};
   const kind = DOC_TYPES.includes(type) ? 'document' : type === 'image' ? 'image' : 'media';
-  for (const lang of ['kn', 'en']) {
-    const f = files[`file_${lang}`]?.[0];
-    if (f) {
+  for (const f of await incomingFiles(req, uploads)) {
+    const isAudio = f.slot.startsWith('audio_'), isCover = f.slot === 'cover';
+    if (!/^(file_(kn|en)|audio_(kn|en)|cover)$/.test(f.slot)) continue;
+    if (f.slot.startsWith('file_')) {
       if (type === 'story') throw new AppError(400, 'Stories use text, not a file', 'validation');
-      if (type === 'video' && !/\.mp4$/i.test(f.originalname)) throw new AppError(400, 'Videos must be MP4', 'validation');
-      if (type === 'audio' && !/\.(mp3|ogg)$/i.test(f.originalname)) throw new AppError(400, 'Audio must be MP3 or OGG', 'validation');
-      let mime: string;
-      try { mime = validateUpload(kind as any, f.originalname, f.mimetype, f.buffer); }
-      catch (e: any) { throw new AppError(400, e.message, 'bad_file'); }
-      const p = randomName(`resources/${subjectDirId}`, mime);
-      await uploadFile(p, f.buffer, mime);
-      out[`file_${lang}`] = { path: p, mime, size: f.size };
+      if (type === 'video' && !/\.mp4$/i.test(f.name)) throw new AppError(400, 'Videos must be MP4', 'validation');
+      if (type === 'audio' && !/\.(mp3|ogg)$/i.test(f.name)) throw new AppError(400, 'Audio must be MP3 or OGG', 'validation');
     }
-    const a = files[`audio_${lang}`]?.[0];
-    if (a) {
-      let mime: string;
-      try { mime = validateUpload('media', a.originalname, a.mimetype, a.buffer); }
-      catch (e: any) { throw new AppError(400, e.message, 'bad_file'); }
-      if (!mime.startsWith('audio/')) throw new AppError(400, 'Narration must be an audio file', 'bad_file');
-      const p = randomName(`audio/${subjectDirId}`, mime);
-      await uploadFile(p, a.buffer, mime);
-      out[`audio_${lang}`] = { path: p, mime, size: a.size };
-    }
-  }
-  const c = files.cover?.[0];
-  if (c) {
+    const max = isCover ? config.maxImageBytes : config.maxUploadBytes;
+    if (f.size > max) { if (f.path) await removeFile(f.path); throw new AppError(413, 'File is too large', 'file_too_large'); }
     let mime: string;
-    try { mime = validateUpload('image', c.originalname, c.mimetype, c.buffer); }
-    catch (e: any) { throw new AppError(400, e.message, 'bad_file'); }
-    const p = randomName('covers', mime);
-    await uploadFile(p, c.buffer, mime);
-    out.cover = { path: p, mime, size: c.size };
+    try { mime = validateUpload(isCover ? 'image' : isAudio ? 'media' : (kind as any), f.name, f.mime, f.buffer!); }
+    catch (e: any) { if (f.path) await removeFile(f.path); throw new AppError(400, e.message, 'bad_file'); }
+    if (isAudio && !mime.startsWith('audio/')) throw new AppError(400, 'Narration must be an audio file', 'bad_file');
+    let p = f.path;
+    if (!p) {
+      p = randomName(isCover ? 'covers' : isAudio ? `audio/${subjectDirId}` : `resources/${subjectDirId}`, mime);
+      await uploadFile(p, f.buffer!, mime);
+    }
+    out[f.slot] = { path: p, mime, size: f.size };
   }
   return out;
 }
@@ -200,7 +208,7 @@ resourcesRouter.post('/', requireRole(...STAFF), fileFields, h(async (req, res) 
   checkVisibility(u, m.visibility);
   const subj = await one<any>('SELECT id FROM subjects WHERE id=$1', [m.subject_id]);
   if (!subj) throw new AppError(400, 'Unknown subject', 'validation');
-  const saved = await saveFiles(req, m.resource_type, String(m.subject_id));
+  const saved = await saveFiles(req, m.resource_type, String(m.subject_id), m.uploads);
   for (const v of m.variants) {
     if (m.resource_type === 'story') { if (!v.body || v.body.trim().length < 20) throw new AppError(400, `Story text is required (${v.language})`, 'validation'); }
     else if (!saved[`file_${v.language}`]) throw new AppError(400, `A file is required for language "${v.language}"`, 'validation');
@@ -235,7 +243,7 @@ resourcesRouter.patch('/:id(\\d+)', requireRole(...STAFF), fileFields, h(async (
   if (!cur || !canManageResource(u, cur)) throw new AppError(cur ? 403 : 404, cur ? 'You cannot change this resource' : 'Not found', cur ? 'forbidden' : 'not_found');
   const m = readMeta(req);
   checkVisibility(u, m.visibility);
-  const saved = await saveFiles(req, m.resource_type, String(m.subject_id));
+  const saved = await saveFiles(req, m.resource_type, String(m.subject_id), m.uploads);
   const old = await query<any>('SELECT * FROM resource_languages WHERE resource_id=$1', [id]);
   await tx(async (c) => {
     await c.query(
