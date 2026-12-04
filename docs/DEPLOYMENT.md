@@ -13,9 +13,10 @@ and two long random secrets: `node -e "console.log(require('crypto').randomBytes
 Serve over HTTPS (cookies are `Secure` in production and the PWA needs it).
 
 ## 3. Vercel (recommended, used for the demo)
-One Vercel project serves everything: `scripts/vercel-build.mjs` builds the React PWA as static files and bundles the Express API
-into one serverless function at `/api/*` (Build Output API v3, region `sin1` next to Supabase Singapore). Files are uploaded by the
-browser straight to Supabase Storage through one-time signed links (`POST /api/uploads/sign`), so Vercel's 4.5 MB request limit does not apply.
+One Vercel project with two services (`vercel.json`): `client` (Vite PWA, public at `/`, SPA fallback to `index.html`) and
+`server` (Express, entry `server/src/vercel.ts`, public at `/api/*`; it receives the full `/api/...` path). The browser calls `/api` on
+the same domain, so no service bindings are needed. Files are uploaded by the browser straight to Supabase Storage through one-time
+signed links (`POST /api/uploads/sign`), so Vercel's 4.5 MB request limit does not apply. Region `sin1` sits next to Supabase Singapore.
 
 Project environment variables (Settings > Environment Variables):
 | Key | Value |
