@@ -1,0 +1,29 @@
+# Render Blueprint: one web service serves both the API (/api) and the built React app.
+services:
+  - type: web
+    name: jnanaganga
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: cd client && npm ci --include=dev && npm run build && cd ../server && npm ci --include=dev
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Supabase > Project Settings > Database > Connection string > URI (Session pooler, starts with postgresql://)
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: resources
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
